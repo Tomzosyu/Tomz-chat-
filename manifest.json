@@ -1,0 +1,8 @@
+{
+  "name": "TOMZ CHAT",
+  "short_name": "TOMZ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080B12",
+  "theme_color": "#080B12"
+}

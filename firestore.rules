@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Username of the logged-in account: "adish.tomz.io@users..." -> "adish"
+    function myName() { return request.auth.token.email.split('.tomz.io@')[0]; }
+    function validProfile(d) {
+      return d.keys().hasOnly(['username','displayName','avatar','createdAt'])
+        && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 32
+        && d.avatar is string && d.avatar.size() <= 60000;
+    }
+
+    // Claims a username so no one else can take it.
+    match /usernames/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn() && name == myName()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Public profile (other users can read it).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && uid == request.auth.uid
+        && request.resource.data.username == myName()
+        && request.resource.data.createdAt == request.time
+        && validProfile(request.resource.data);
+      allow update: if signedIn() && uid == request.auth.uid
+        && validProfile(request.resource.data)
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // Private settings: only the owner can read or write.
+      match /private/{doc} {
+        allow read, write: if signedIn() && uid == request.auth.uid
+          && (request.method == 'get' || request.resource.data.keys().size() <= 20);
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080B12">
+<title>TOMZ CHAT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loader"><div class="logo-text">TOMZ CHAT</div><div class="by">BY CODEFORGE</div><div class="bar"><span></span></div></div>
+
+<!-- AUTH -->
+<main id="auth" class="hidden">
+  <section class="auth-card">
+    <div class="brand"><div class="logo-text">TOMZ CHAT</div><div class="by">BY CODEFORGE</div></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Log in</button>
+      <button class="tab" data-tab="register">Create account</button>
+    </div>
+
+    <form id="login-form" class="auth-form" novalidate>
+      <label>Username
+        <div class="suffix-input"><input id="login-user" autocomplete="username" placeholder="adish"><span>.tomz.io</span></div>
+      </label>
+      <label>Password
+        <div class="pw"><input id="login-pass" type="password" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password">Show</button></div>
+      </label>
+      <div class="row"><label class="check"><input type="checkbox" id="remember"> Remember me</label>
+        <button type="button" class="link" id="forgot">Forgot password?</button></div>
+      <p class="error" id="login-error"></p>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+
+    <form id="register-form" class="auth-form hidden" novalidate>
+      <label>Username
+        <div class="suffix-input"><input id="reg-user" autocomplete="username" placeholder="adish"><span>.tomz.io</span></div>
+        <small>3–20 characters: lowercase letters, numbers, underscore.</small>
+      </label>
+      <label>Password
+        <div class="pw"><input id="reg-pass" type="password" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password">Show</button></div>
+      </label>
+      <label>Confirm password
+        <div class="pw"><input id="reg-pass2" type="password" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password">Show</button></div>
+      </label>
+      <p class="error" id="reg-error"></p>
+      <button class="btn primary" type="submit">Create account</button>
+    </form>
+
+    <button class="btn ghost wide" id="preview-btn">Preview the interface</button>
+  </section>
+</main>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <div id="scrim"></div>
+
+  <!-- Server rail -->
+  <nav id="rail" aria-label="Servers">
+    <button class="rail-logo" title="Direct messages" data-view="dm">T</button>
+    <div class="divider"></div>
+    <div id="server-list"></div>
+    <button class="rail-btn add" id="add-server" title="Add a server">+</button>
+    <button class="rail-btn" id="explore" title="Explore servers">⌕</button>
+  </nav>
+
+  <!-- Channel panel -->
+  <aside id="panel">
+    <header class="panel-head"><span id="server-name">Direct messages</span></header>
+    <div class="panel-body" id="panel-body"></div>
+    <footer class="me">
+      <div class="avatar" id="me-avatar">?</div>
+      <div class="me-info"><strong id="me-name">Guest</strong><small id="me-user">guest.tomz.io</small></div>
+      <button class="icon-btn" id="open-settings" title="Settings" aria-label="Settings">⚙</button>
+    </footer>
+  </aside>
+
+  <!-- Chat -->
+  <section id="chat">
+    <header class="chat-head">
+      <button class="icon-btn only-mobile" id="menu-btn" aria-label="Open menu">☰</button>
+      <h2 id="chat-title"># welcome</h2>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="search-btn" title="Search messages" aria-label="Search">⌕</button>
+      <button class="icon-btn" id="members-btn" title="Members" aria-label="Members">☻</button>
+    </header>
+    <div id="messages">
+      <div class="empty">
+        <div class="empty-icon">💬</div>
+        <h3>No messages yet</h3>
+        <p>Messages you send will appear here. Real-time messaging is switched on in Phase 4.</p>
+      </div>
+    </div>
+    <form id="composer" autocomplete="off">
+      <button type="button" class="icon-btn" id="attach-btn" title="Attach a file" aria-label="Attach">＋</button>
+      <input id="msg-input" placeholder="Message #welcome" aria-label="Message">
+      <button type="button" class="icon-btn" id="emoji-btn" title="Emoji" aria-label="Emoji">☺</button>
+      <button class="btn primary send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Members -->
+  <aside id="members">
+    <header class="panel-head">Members</header>
+    <div class="panel-body"><p class="muted pad">Members appear here once you open a server.</p></div>
+  </aside>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="hidden">
+  <nav class="set-nav">
+    <button class="icon-btn" id="close-settings" aria-label="Close settings">←</button>
+    <button class="set-tab active" data-set="appearance">Appearance</button>
+    <button class="set-tab" data-set="account">Account</button>
+    <button class="set-tab" data-set="privacy">Privacy &amp; safety</button>
+    <button class="set-tab" data-set="notifications">Notifications</button>
+    <button class="set-tab" data-set="storage">Storage</button>
+  </nav>
+  <div class="set-body">
+    <section class="set-pane active" id="set-appearance">
+      <h2>Appearance</h2>
+      <div class="card">
+        <div class="field"><span>Theme</span>
+          <div class="seg" id="theme-seg"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+        <div class="field"><span>Theme color</span>
+          <div class="swatches" id="swatches"></div></div>
+        <div class="field"><span>Compact mode</span><input type="checkbox" id="compact" class="switch"></div>
+        <div class="field"><span>Chat font size <b id="fs-val">15</b>px</span><input type="range" id="fontsize" min="12" max="20" value="15"></div>
+      </div>
+    </section>
+    <section class="set-pane" id="set-account"><h2>Account</h2>
+      <div class="card">
+        <div class="field"><span>Username</span><strong id="acc-user">—</strong></div>
+        <div class="field"><span>Profile picture</span>
+          <div style="display:flex;align-items:center;gap:10px"><div class="avatar lg" id="acc-avatar">?</div>
+            <button class="btn ghost" id="avatar-pick">Upload</button><button class="btn ghost" id="avatar-clear">Remove</button>
+            <input type="file" id="avatar-file" accept="image/*" class="hidden"></div></div>
+        <div class="field"><span>Display name</span>
+          <div style="display:flex;gap:8px;flex:1;max-width:300px"><input id="display-name" maxlength="32"><button class="btn primary" id="name-save">Save</button></div></div>
+        <p class="muted">Password change is added in Phase 7.</p>
+        <button class="btn danger" id="logout-btn">Log out</button>
+      </div></section>
+    <section class="set-pane" id="set-privacy"><h2>Privacy &amp; safety</h2>
+      <div class="card"><p class="muted">Online status, blocking and direct message controls are added in Phase 7.</p></div></section>
+    <section class="set-pane" id="set-notifications"><h2>Notifications</h2>
+      <div class="card"><p class="muted">Notification and sound settings are added in Phase 7.</p></div></section>
+    <section class="set-pane" id="set-storage"><h2>Storage</h2>
+      <div class="card">
+        <p class="muted" id="storage-info"></p>
+        <button class="btn danger" id="clear-prefs">Clear saved preferences</button>
+      </div></section>
+  </div>
+</div>
+
+<!-- Modal + toasts -->
+<div id="modal" class="hidden"><div class="modal-card">
+  <h3 id="modal-title"></h3><p id="modal-text"></p>
+  <input id="modal-input" class="hidden">
+  <div class="modal-actions"><button class="btn ghost" id="modal-cancel">Cancel</button><button class="btn primary" id="modal-ok">OK</button></div>
+</div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="firebase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
